@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<style>
+    :root { --primary: #ff7f50; --dark: #2c3e50; --bg: #f4f7f6; }
+    body { background-color: var(--bg); font-family: 'Poppins', sans-serif; margin: 0; }
+    .navbar { background: white; padding: 1rem 2rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; }
+    .hero { background: linear-gradient(135deg, var(--dark) 0%, #4a627a 100%); color: white; padding: 60px 20px; text-align: center; margin-bottom: 40px; }
+    .hero h1 { font-size: 3rem; margin: 0; color: var(--primary); }
+    .container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding-bottom: 50px; }
+    .btn-admin { background: var(--primary); color: white; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+    .btn-admin:hover { opacity: 0.8; transform: scale(1.05); }
+</style>
+
+<nav class="navbar">
+    <div style="font-weight: bold; font-size: 1.5rem; color: var(--dark);">👨‍🍳 CookMaster</div>
+    <div>
+        {% if app.user %}
+            <a href="{{ path('app_recipe_index') }}" class="btn-admin">Gérer mes recettes</a>
+            <a href="{{ path('app_logout') }}" style="margin-left: 15px; color: var(--dark); text-decoration: none;">Déconnexion</a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn-admin">Connexion</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Découvrez l'Excellence Culinaire</h1>
+    <p>Vos recettes préférées, sublimées par React & Symfony</p>
+</div>
+
+<div class="container">
+    {% for recipe in recipes %}
+        <div {{ react_component('RecipeCard', { 
+            'title': recipe.title, 
+            'description': recipe.description,
+            'time': recipe.prepTime 
+        }) }}></div>
+    {% else %}
+        <div style="text-align: center; color: #7f8c8d;">
+            <h3>Aucune recette à afficher.</h3>
+            <p>Connectez-vous à l'admin pour en ajouter !</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
